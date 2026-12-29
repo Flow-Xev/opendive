@@ -4,14 +4,14 @@ plugins {
 }
 
 android {
-    namespace = "com.opendive.app"
+    namespace = "com.skydive.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.opendive.app"
+        applicationId = "com.skydive.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 10
+        versionCode = 11
         versionName = "1.0.0"
     }
 
