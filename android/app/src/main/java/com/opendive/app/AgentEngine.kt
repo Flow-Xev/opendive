@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 /** Everything the agent needs to look at the screen and act on it. */
 interface ScreenDriver {

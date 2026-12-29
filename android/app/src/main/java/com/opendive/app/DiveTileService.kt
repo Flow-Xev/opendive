@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 import android.content.Intent
 import android.service.quicksettings.Tile
@@ -6,7 +6,7 @@ import android.service.quicksettings.TileService
 
 /**
  * Quick Settings tile (v1.0, Freedive-inspired "Ask Pip" tile): one tap
- * from the shade opens OpenDive — then tap the pearl or 🎤 to command it
+ * from the shade opens SkyDive — then tap the pearl or 🎤 to command it
  * hands-free style. Tile glows active while a task is running.
  */
 class DiveTileService : TileService() {
@@ -15,7 +15,7 @@ class DiveTileService : TileService() {
         super.onStartListening()
         val t = qsTile ?: return
         t.state = if (AgentBus.running) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-        t.label = "OpenDive"
+        t.label = "SkyDive"
         t.updateTile()
     }
 

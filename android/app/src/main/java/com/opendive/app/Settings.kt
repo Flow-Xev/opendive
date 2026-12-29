@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -17,7 +17,7 @@ import org.json.JSONObject
  */
 class Settings(context: Context) {
     private val prefs: SharedPreferences =
-        context.applicationContext.getSharedPreferences("opendive", Context.MODE_PRIVATE)
+        context.applicationContext.getSharedPreferences("skydive", Context.MODE_PRIVATE)
 
     init {
         if (!prefs.contains(KEY_ACTIVE)) {

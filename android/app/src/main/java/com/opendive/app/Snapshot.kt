@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 /**
  * Pure-Kotlin representation of what is currently visible on the phone screen.

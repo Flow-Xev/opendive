@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 /**
  * The small action vocabulary shared by the rule planner, the model

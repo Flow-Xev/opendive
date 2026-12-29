@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 /**
  * Deterministic, offline planner: handles the most common phone tasks
@@ -9,7 +9,7 @@ package com.opendive.app
  *
  * Most commands never touch a model — the screen tree is read directly
  * and the matching control is tapped. That is the design principle of
- * OpenDive, borrowed from how fast local Skydive-style agents operate.
+ * SkyDive, borrowed from how fast local Skydive-style agents operate.
  */
 object RulePlanner {
 

@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 import org.json.JSONArray
 import org.json.JSONObject

@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
@@ -142,11 +142,11 @@ class OverlayService : Service() {
             setPanelOpen(panel?.visibility != View.VISIBLE)
         }
 
-        // Command panel (v1.0): tap the pearl anywhere to tell OpenDive
+        // Command panel (v1.0): tap the pearl anywhere to tell SkyDive
         // what to do without opening the app — Go (start/redirect),
         // Queue (follow-up), Pause/Resume, Stop.
         panelInput = EditText(this).apply {
-            hint = "Tell OpenDive what to do…"
+            hint = "Tell SkyDive what to do…"
             setTextColor(Color.WHITE)
             setHintTextColor(Color.argb(170, 255, 255, 255))
             textSize = 14f
@@ -157,8 +157,8 @@ class OverlayService : Service() {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
                 cornerRadius = 28f
-                setColor(Color.argb(242, 20, 18, 40))
-                setStroke((2 * resources.displayMetrics.density).toInt(), Color.rgb(124, 92, 255))
+                setColor(Color.argb(180, 28, 28, 34)) // frosted glass
+                setStroke((1 * resources.displayMetrics.density).toInt(), Color.argb(120,255,255,255))
             }
             setPadding(20, 16, 20, 16)
             visibility = View.GONE
@@ -301,7 +301,7 @@ class OverlayService : Service() {
         AgentBus.queueListener = { queueChip?.post { refreshQueueChip() } }
         AgentBus.answerListener = { text -> answerCard?.post { showAnswer(text) } }
         refreshQueueChip()
-        statusText?.text = "OpenDive ready"
+        statusText?.text = "SkyDive ready"
     }
 
     private fun panelButton(label: String, bg: Int, click: () -> Unit): TextView =
@@ -351,7 +351,7 @@ class OverlayService : Service() {
         panelInput?.text?.clear()
         val listener = AgentBus.commandListener
         if (listener == null) {
-            AgentBus.log("Open the OpenDive app once so Pip can take commands here.")
+            AgentBus.log("Open the SkyDive app once so Pip can take commands here.")
             return
         }
         listener.invoke(text, queue)

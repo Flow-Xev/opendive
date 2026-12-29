@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
@@ -22,7 +22,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 
 /**
- * The "eyes and hands" of OpenDive.
+ * The "eyes and hands" of SkyDive.
  *
  * Eyes: builds a [ScreenSnapshot] from the live accessibility tree —
  * labels, coordinates, clickable/editable flags. No screenshots leave
@@ -312,7 +312,7 @@ class DiveAccessibilityService : AccessibilityService(), ScreenDriver {
         if (node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) return true
         // Fallback: clipboard + paste (works in many WebViews/editors).
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("opendive", text))
+        cm.setPrimaryClip(ClipData.newPlainText("skydive", text))
         Thread.sleep(40)
         return node.performAction(AccessibilityNodeInfo.ACTION_PASTE)
     }

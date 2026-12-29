@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -20,7 +20,7 @@ import javax.crypto.spec.GCMParameterSpec
  */
 object KeystoreCrypto {
 
-    private const val ALIAS = "opendive_secret_key_v1"
+    private const val ALIAS = "skydive_secret_key_v1"
     private const val PREFIX = "enc:v1:"
     private const val PLAIN_PREFIX = "plain:"
     private const val IV_BYTES = 12

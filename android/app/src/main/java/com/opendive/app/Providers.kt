@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 /** Wire format a provider speaks. Most of the world uses OPENAI shape. */
 enum class ApiFormat { OPENAI, ANTHROPIC }
@@ -109,10 +109,10 @@ object Providers {
             note = "Fully on-device, nothing leaves the phone."
         ),
         ProviderPreset(
-            id = "opendiveserver", name = "OpenDive server (this repo)",
+            id = "skydiveserver", name = "SkyDive server (this repo)",
             baseUrl = "http://192.168.1.5:8765/v1", defaultModel = "qwen2.5:3b",
             requiresKey = false,
-            keyHint = "Run: python3 server/opendive_server.py — proxies Ollama/llama.cpp/Arena for you."
+            keyHint = "Run: python3 server/skydive_server.py — proxies Ollama/llama.cpp/Arena for you."
         ),
         CUSTOM
     )

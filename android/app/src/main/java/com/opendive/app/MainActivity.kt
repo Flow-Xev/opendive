@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -20,7 +20,7 @@ import android.widget.TextView
 import java.util.Locale
 
 /**
- * OpenDive main screen: goal box (type or speak), run/stop, model-API
+ * SkyDive main screen: goal box (type or speak), run/stop, model-API
  * settings with one-tap presets, permission setup, and a live log.
  *
  * Everything runs on-device or against the user's own API server —
@@ -68,14 +68,14 @@ class MainActivity : Activity() {
         }
 
         root.addView(TextView(this).apply {
-            text = "OpenDive — free Skydive-style phone agent"
+            text = "SkyDive — free Skydive-style phone agent"
             textSize = 20f
         })
         statusView = TextView(this).apply { textSize = 13f; setPadding(0, 6, 0, 10) }
         root.addView(statusView)
 
         goalInput = EditText(this).apply {
-            hint = "Tell OpenDive what to do… e.g. Open Clock and tap Timer"
+            hint = "Tell SkyDive what to do… e.g. Open Clock and tap Timer"
             setSingleLine(false); minLines = 2
         }
         root.addView(goalInput)
@@ -163,7 +163,7 @@ class MainActivity : Activity() {
 
         root.addView(section("Setup (one time)"))
         root.addView(Button(this).apply {
-            text = "1 · Enable OpenDive Accessibility…"
+            text = "1 · Enable SkyDive Accessibility…"
             setOnClickListener { startActivity(Intent(AndroidSettings.ACTION_ACCESSIBILITY_SETTINGS)) }
         })
         root.addView(Button(this).apply {
@@ -313,7 +313,7 @@ class MainActivity : Activity() {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag())
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
-                putExtra(RecognizerIntent.EXTRA_PROMPT, "What should OpenDive do?")
+                putExtra(RecognizerIntent.EXTRA_PROMPT, "What should SkyDive do?")
             }
             appendLog("Listening… speak now.")
             sr.startListening(intent)
@@ -327,7 +327,7 @@ class MainActivity : Activity() {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag())
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "What should OpenDive do?")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, "What should SkyDive do?")
         }
         try { startActivityForResult(intent, REQ_VOICE) }
         catch (e: Exception) { appendLog("Voice input not available on this device — type instead.") }
@@ -490,7 +490,7 @@ class MainActivity : Activity() {
         }
         val driver = DiveAccessibilityService.instance
         if (driver == null) {
-            appendLog("Accessibility service is not on yet — tap \u201c1 · Enable OpenDive Accessibility\u201d, turn on OpenDive, then Go.")
+            appendLog("Accessibility service is not on yet — tap \u201c1 · Enable SkyDive Accessibility\u201d, turn on SkyDive, then Go.")
             startActivity(Intent(AndroidSettings.ACTION_ACCESSIBILITY_SETTINGS))
             return
         }
