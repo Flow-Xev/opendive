@@ -1,4 +1,4 @@
-package com.opendive.app
+package com.skydive.app
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
